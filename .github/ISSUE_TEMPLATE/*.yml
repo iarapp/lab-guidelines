@@ -1,0 +1,84 @@
+name: "🆕 Solicitar novo repositório"
+description: Peça a criação de um repositório para um novo projeto, estudo de caso ou linha de pesquisa do lab.
+title: "[Novo repo] "
+labels: ["novo-repositorio"]
+body:
+  - type: input
+    id: nome-projeto
+    attributes:
+      label: Nome do projeto
+      description: "Nome curto e descritivo (ex: Odometria Rocket Tank, Visão ArUco Ground Truth)"
+    validations:
+      required: true
+
+  - type: input
+    id: aluno-responsavel
+    attributes:
+      label: Aluno(s) responsável(is)
+      description: Nome e usuário do GitHub de quem vai manter o repositório
+    validations:
+      required: true
+
+  - type: input
+    id: orientador
+    attributes:
+      label: Orientador
+      description: Nome do professor orientador do projeto
+    validations:
+      required: true
+
+  - type: dropdown
+    id: linha-pesquisa
+    attributes:
+      label: Linha de pesquisa
+      options:
+        - Robótica
+        - Edge AI
+        - Visão Computacional
+        - Sistemas Cíber-Físicos
+        - IoT
+        - Outra (especifique na descrição)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: tipo-projeto
+    attributes:
+      label: Tipo de projeto
+      options:
+        - Iniciação Científica
+        - TCC / PGC
+        - Mestrado
+        - Doutorado
+        - Extensão
+        - Outro
+    validations:
+      required: true
+
+  - type: textarea
+    id: descricao
+    attributes:
+      label: Breve descrição
+      description: O que o projeto faz, em 2-3 frases
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: infraestrutura
+    attributes:
+      label: Requer infraestrutura compartilhada do lab?
+      description: Marque se o projeto depende de recursos do repositório lab-infra
+      options:
+        - label: Câmera / sistema de visão do teto
+        - label: Rede / servidor do lab
+        - label: Outro hardware compartilhado (especifique na descrição)
+
+  - type: checkboxes
+    id: confirmacao
+    attributes:
+      label: Confirmação
+      options:
+        - label: Vou seguir a convenção de nomes do lab (linha-de-pesquisa-nome-do-projeto)
+          required: true
+        - label: Vou preencher o README a partir do template padrão assim que o repo for criado
+          required: true
